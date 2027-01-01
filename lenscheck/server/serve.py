@@ -894,7 +894,7 @@ def make_handler(cfg):
                 return self._json(403, {"error": "Open this view in the desktop app."})
             if cfg.get("app") == "dashboard":
                 allowed = {"/", "", "/index.html", "/dashboard", "/dashboard.html", "/flow", "/flow.html", "/glossary.js",
-                           "/graph.js", "/flow.js", "/diffview.js", "/healthz", "/api/dashboard", "/api/config",
+                           "/graph.js", "/flow.js", "/diffview.js", "/theme.css", "/healthz", "/api/dashboard", "/api/config",
                            "/api/policy"}
                 if cfg.get("jobs"):                      # the analysis tools, behind the engineer role below
                     allowed |= {"/app", "/app.html", "/map", "/map.html", "/crossrepo", "/crossrepo.html",
@@ -933,6 +933,9 @@ def make_handler(cfg):
                 if path in VIEW_FILES:
                     return self._send(200, open(os.path.join(HERE, "web", path.lstrip("/")), "rb").read(),
                                       "application/javascript; charset=utf-8")
+                if path == "/theme.css":
+                    return self._send(200, open(os.path.join(HERE, "web", "theme.css"), "rb").read(),
+                                      "text/css; charset=utf-8")
                 if path in ("/glossary.js", "/graph.js", "/flow.js", "/diffview.js"):   # shared page scripts
                     return self._send(200, open(os.path.join(HERE, "web", path[1:]), "rb").read(),
                                       "application/javascript; charset=utf-8")

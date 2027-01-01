@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-view="dashboard">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,21 +9,12 @@
 <script>/* the app window (only the menu entry opens ?app): app chrome instead of the website's. Not display-mode:
    a hosted dashboard someone opens "as window" from Chrome must stay exactly the website. */
 if(new URLSearchParams(location.search).has("app"))document.documentElement.setAttribute("data-shell","app");</script>
+<link rel="stylesheet" href="theme.css">
 <style>
   /* Lenscheck tokens: neutral surfaces a few lightness steps apart, hairline borders, one accent. Severity colours
      are the only loud ones, and every severity is shown the same way everywhere (the .sev pill). */
-  :root{--top:58px;--bg:#090a0d;--sidebar:#0e1014;--panel:#191c23;--card:#1f232b;--field:#14171c;--line:#363c48;--line2:#474e5c;
-    --fg:#e6e8eb;--mut:#9ba1aa;--faint:#8b919c;
-    --crit:#f2645d;--high:#f0994c;--med:#e3c04f;--low:#4bc27b;--link:#adb5ff;--purple:#b394f6;
-    --acc:#5965d8;--acc2:#a5adff;--action-hover:#4c58c8;--onacc:#ffffff;--icon:#a5adff;
-    --read:#1c5cab;--write:#6da7ec;--readtxt:#ffffff;--writetxt:#0b0b0b;
-    --hover:rgba(255,255,255,.045);--active:rgba(255,255,255,.075);--shadow:0 12px 32px rgba(0,0,0,.5);color-scheme:dark}
-  :root[data-theme="light"]{--bg:#f6f7fb;--sidebar:#ffffff;--panel:#ffffff;--card:#f5f7fb;--field:#ffffff;--line:#dfe3ed;--line2:#acb6cb;
-    --fg:#172038;--mut:#505c73;--faint:#5c6980;
-    --crit:#c22e3c;--high:#974903;--med:#856000;--low:#137447;--link:#4854bf;--purple:#7c3aed;
-    --acc:#5965d8;--acc2:#4955c4;--action-hover:#4955c4;--onacc:#ffffff;--icon:#5965d8;
-    --read:#86b6ef;--write:#256abf;--readtxt:#0b0b0b;--writetxt:#ffffff;
-    --hover:rgba(15,20,30,.04);--active:rgba(15,20,30,.065);--shadow:0 12px 32px rgba(20,24,40,.12);color-scheme:light}
+
+  :root{--top:58px}
 
   *{box-sizing:border-box}
   html,body{margin:0}

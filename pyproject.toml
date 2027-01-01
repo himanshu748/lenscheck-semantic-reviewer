@@ -32,7 +32,7 @@ packages = ["lenscheck", "lenscheck.engine", "lenscheck.review", "lenscheck.rule
             "lenscheck.server", "lenscheck.web", "lenscheck.contracts"]
 
 [tool.setuptools.package-data]
-"lenscheck.web" = ["*.html", "*.js", "views/*.js"]
+"lenscheck.web" = ["*.html", "*.js", "*.css", "views/*.js"]
 "lenscheck.contracts" = ["*.json", "fixtures/*.json"]
 
 [tool.pytest.ini_options]

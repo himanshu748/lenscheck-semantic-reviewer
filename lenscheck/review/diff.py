@@ -1540,7 +1540,7 @@ _LOCAL_SCRIPT = re.compile(r'<script src="([A-Za-z0-9_-]+\.js)"></script>')
 
 def inline_scripts(html):
     """Swap each `<script src="x.js">` of a file in web/ (glossary, graph, …) for the file itself, so an
-    exported .html opened from file:// (no server) still has them."""
+    exported .html opened from file:// (no server) still has them, including its shared theme."""
     web = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
 
     def one(m):
@@ -1549,7 +1549,13 @@ def inline_scripts(html):
         except OSError:
             return m.group(0)
         return "<script>" + js.replace("</script", "<\\/script") + "</script>"
-    return _LOCAL_SCRIPT.sub(one, html)
+    html = _LOCAL_SCRIPT.sub(one, html)
+    # The report must keep its palette when opened directly from disk.
+    link = '<link rel="stylesheet" href="theme.css">'
+    if link in html:
+        css = open(os.path.join(web, "theme.css"), encoding="utf-8").read()
+        html = html.replace(link, "<style>" + css + "</style>")
+    return html
 
 
 def write_html(review, path):

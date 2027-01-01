@@ -1,0 +1,21 @@
+/* Shared color palettes. The dashboard and reports retain their existing visual identities. */
+:root{--bg:#0a0d13;--panel:#141922;--sidebar:#0d1119;--card:#11151d;--line:#232a36;
+  --fg:#e6edf3;--mut:#8b93a3;--faint:#5b6473;
+  --crit:#f85149;--high:#db8f2b;--med:#d0b429;--low:#3fb950;--link:#7aa2ff;--purple:#bc8cff;
+  --acc:#7c74f0;--acc2:#6d64f5;}
+:root[data-theme="light"]{--bg:#f5f6f9;--panel:#ffffff;--sidebar:#eef0f4;--card:#ffffff;--line:#e2e5ec;
+  --fg:#1b2130;--mut:#5b6572;--faint:#98a1ad;
+  --crit:#d1242f;--high:#b06a00;--med:#8a7200;--low:#1a7f37;--link:#2f5bd8;--purple:#7c3aed;
+  --acc:#6d64f5;--acc2:#5a50e8;}
+:root[data-view="dashboard"]{--bg:#090a0d;--sidebar:#0e1014;--panel:#191c23;--card:#1f232b;--field:#14171c;--line:#363c48;--line2:#474e5c;
+    --fg:#e6e8eb;--mut:#9ba1aa;--faint:#8b919c;
+    --crit:#f2645d;--high:#f0994c;--med:#e3c04f;--low:#4bc27b;--link:#adb5ff;--purple:#b394f6;
+    --acc:#5965d8;--acc2:#a5adff;--action-hover:#4c58c8;--onacc:#ffffff;--icon:#a5adff;
+    --read:#1c5cab;--write:#6da7ec;--readtxt:#ffffff;--writetxt:#0b0b0b;
+    --hover:rgba(255,255,255,.045);--active:rgba(255,255,255,.075);--shadow:0 12px 32px rgba(0,0,0,.5);color-scheme:dark}
+:root[data-view="dashboard"][data-theme="light"]{--bg:#f6f7fb;--sidebar:#ffffff;--panel:#ffffff;--card:#f5f7fb;--field:#ffffff;--line:#dfe3ed;--line2:#acb6cb;
+    --fg:#172038;--mut:#505c73;--faint:#5c6980;
+    --crit:#c22e3c;--high:#974903;--med:#856000;--low:#137447;--link:#4854bf;--purple:#7c3aed;
+    --acc:#5965d8;--acc2:#4955c4;--action-hover:#4955c4;--onacc:#ffffff;--icon:#5965d8;
+    --read:#86b6ef;--write:#256abf;--readtxt:#0b0b0b;--writetxt:#ffffff;
+    --hover:rgba(15,20,30,.04);--active:rgba(15,20,30,.065);--shadow:0 12px 32px rgba(20,24,40,.12);color-scheme:light}
